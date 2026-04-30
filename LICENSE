@@ -1,0 +1,44 @@
+Creative Commons Attribution-NonCommercial 4.0 International
+
+Copyright (c) 2026 Eryk Orłowski
+
+This work is licensed under the Creative Commons
+Attribution-NonCommercial 4.0 International License.
+
+You are free to:
+  Share  — copy and redistribute the material in any medium or format
+  Adapt  — remix, transform, and build upon the material
+
+Under the following terms:
+  Attribution    — You must give appropriate credit, provide a link
+                   to the license, and indicate if changes were made.
+                   You may do so in any reasonable manner, but not in
+                   any way that suggests the licensor endorses you or
+                   your use.
+  NonCommercial  — You may not use the material for commercial
+                   purposes without explicit written permission from
+                   the copyright holder.
+
+No additional restrictions — You may not apply legal terms or
+technological measures that legally restrict others from doing
+anything the license permits.
+
+Full license text:
+https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+THIS DOCUMENTATION IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY
+KIND. THE AUTHOR MAKES NO REPRESENTATIONS ABOUT THE SUITABILITY
+OF THIS DOCUMENTATION FOR ANY PURPOSE. USE AT YOUR OWN RISK.
+
+This documentation is not legal advice. Consult a qualified
+attorney for legal guidance specific to your situation and
+jurisdiction.
+
+Scope of this license:
+  ✅ docs/         (all documentation files)
+  ✅ templates/    (Obsidian templates)
+  ✅ config/       (wiki_schema.yaml)
+  ❌ schema/       (covered by MIT — see LICENSE-CODE)
+  ❌ workers/      (covered by MIT — see LICENSE-CODE)
+
+Commercial licensing enquiries: see README.md for contact info

@@ -1,0 +1,74 @@
+# © 2026 Eryk Orłowski. Licence: CC BY-NC 4.0.
+schema_version: "3.0"
+
+# This is an EXAMPLE configuration with one domain.
+# Add your own domains following the Domain Extension Pattern.
+# See docs/adding-a-domain.md for the step-by-step guide.
+
+content_policy:
+  store_full_text: false              # REQUIRED — copyright law
+  store_url_and_metadata: true
+  max_excerpt_for_ai_scoring: 150     # words, scoring only, not persisted
+  embeddings_from: "user_thoughts_only"  # never from third-party text
+
+domains:
+  # ── EXAMPLE DOMAIN ──────────────────────────────────────────
+  # Replace with your own. See docs/domains/_example.md for a
+  # complete walkthrough using "Cooking" as an example.
+  cooking:
+    active: true
+    display_name: "Cooking & Food"
+    thought_types:
+      [cook_recipe, cook_experiment, cook_substitution,
+       cook_problem, cook_solution, cook_source_note]
+    entity_types: [ingredient, technique, equipment, cuisine]
+    wiki_root: /wiki/cooking/
+    compiler_schedule: "on_ingest"
+    compilation:
+      ingredient_profiles: true
+      technique_profiles: true
+      problem_solution_index: true
+
+  # ── ADD YOUR DOMAINS BELOW ──────────────────────────────────
+  # my_domain:
+  #   active: true
+  #   display_name: "My Domain"
+  #   thought_types: [my_note, my_problem, my_solution]
+  #   entity_types: [my_entity_type]
+  #   wiki_root: /wiki/my-domain/
+  #   compiler_schedule: "on_ingest"
+  #   compilation:
+  #     entity_profiles: true
+
+cross_domain:
+  active: true
+  entity_profiles:
+    enabled: true
+    min_domains: 2
+    wiki_path: /wiki/entities/
+  pattern_detection:
+    enabled: true
+    min_domains: 2
+    semantic_threshold: 0.78
+    wiki_path: /wiki/patterns/
+  contradiction_detection:
+    enabled: true
+    cross_domain: true
+    similarity_threshold: 0.85
+  weekly_cross_summary:
+    enabled: true
+    schedule: "saturday_09:00"
+
+compilation:
+  skip_unchanged: true
+  atomic_write: true
+  sign_all_pages: true
+  confidence_threshold: 0.60
+
+editorial_policy:
+  tone: "analytical_neutral"
+  contradictions_section: always_present   # render even if empty
+  source_attribution: always
+  reproduce_source_text: never             # REQUIRED — copyright law
+  max_tldr_words: 60
+  cross_domain_links: true
